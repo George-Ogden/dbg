@@ -41,7 +41,7 @@ class FileWrapper:
         supported_platform = plat != "Pocket PC" and (plat != "win32" or "ANSICON" in os.environ)
         if not supported_platform:
             return False
-        is_a_tty = hasattr(self._file, "isatty") and self._file.isatty()
+        is_a_tty = hasattr(self._file, "isatty") and self._file.isatty()  # ty: ignore[not-callable]
         if not is_a_tty and self._pytest_enabled():
             fallback_file = self._fallback_file(self._file)
             if fallback_file is not None:
@@ -52,7 +52,7 @@ class FileWrapper:
     def terminal_width(self) -> int:
         width = defaults.DEFAULT_WIDTH
         try:
-            width, _ = os.get_terminal_size(self._file.fileno())  # type: ignore[attr-defined]
+            width, _ = os.get_terminal_size(self._file.fileno())  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
         except (OSError, AttributeError):
             if self._pytest_enabled():
                 fallback_file = self._fallback_file(self._file)
@@ -70,7 +70,7 @@ class FileWrapper:
     def back(cls) -> Self:
         return cls._current[-1]
 
-    class lock:  # ruff: ignore[invalid-class-name]
+    class lock:  # ruff: ignore[non-camel-case-class-name]
         def __init__(self, file: SupportsWrite[str]) -> None:
             self._file = file
 

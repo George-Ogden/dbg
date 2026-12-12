@@ -2,7 +2,7 @@
 name = "debug"
 requires-python = ">=3.11,<3.16"
 authors = [{ name = "George Ogden" }]
-license = { file = "LICENSE" }
+license-files = ["LICENSE"]
 readme = "README.md"
 dynamic = ["version"]
 dependencies = [
@@ -13,8 +13,18 @@ dependencies = [
   "wcwidth>=0.6.0,<0.10",
 ]
 
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
 [dependency-groups]
-dev = [{ include-group = "lint" }, { include-group = "test" }, { include-group = "types" }]
+dev = [
+  "mirror-rorrim ; python_full_version >= '3.12'",
+  "py-spy",
+  { include-group = "lint" },
+  { include-group = "test" },
+  { include-group = "types" },
+]
 test = [
   "attrs",
   "bidict",
@@ -27,25 +37,41 @@ test = [
   "pytest-timeout",
 ]
 lint = [
-  "mirror-rorrim ; python_full_version >= '3.12'",
+  "linter==2.1.3",
   "prek",
-  "ruff==0.17.2",
+  "ruff==0.17.7",
+  "semgrep==1.189.0",
 ]
 types = [
   "mypy",
   "mypy-pytest-plugin ; python_full_version >= '3.12'",
+  "ty==1.4.0",
   "types-colorama",
   "types-pygments",
   { include-group = "test" },
 ]
+neovim = [
+  "debugpy",
+  "ipykernel",
+  "jupyter-client",
+  "nbformat",
+  "plotly<7",
+  "pynvim",
+  "ueberzug",
+]
+docs = [
+  "mkdocs<2",
+  "mkdocs-material",
+  "mkdocstrings",
+]
 
 [tool.uv.sources]
+extra-type-helpers = { git = "https://github.com/George-Ogden/extra-types" }
+georges-utils = { git = "https://github.com/George-Ogden/utils" }
+linter = { git = "https://github.com/George-Ogden/linter" }
 mirror-rorrim = { git = "https://github.com/George-Ogden/mirror-rorrim" }
 mypy-pytest-plugin = { git = "https://github.com/George-Ogden/mypy-pytest" }
-
-[build-system]
-requires = ["setuptools"]
-build-backend = "setuptools.build_meta"
+dynamic-type-checker = { git = "https://github.com/George-Ogden/dynamic-type-checker" }
 
 [tool.setuptools.dynamic]
 version = { file = ["version.txt"] }

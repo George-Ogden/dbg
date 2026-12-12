@@ -1,7 +1,7 @@
 import contextlib
 import inspect
 import sys
-from typing import TypeVar, TypeVarTuple, overload
+from typing import TYPE_CHECKING, TypeVar, TypeVarTuple, overload
 
 from .code import display_codes
 from .config import CONFIG
@@ -46,7 +46,7 @@ def dbg(*values: object) -> object:
                         style="config",
                         indent="config",
                         width="auto",
-                        file="upper",  # type: ignore[arg-type]
+                        file="upper",  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
                         conversion="repr",
                     )
     finally:
@@ -57,9 +57,9 @@ def dbg(*values: object) -> object:
     return values
 
 
-if not __debug__:
+if not __debug__ and not TYPE_CHECKING:
 
-    def dbg(*values: object) -> object:  # type: ignore [no-redef]
+    def dbg(*values: object) -> object:
         with contextlib.suppress(ValueError):
             [value] = values
             return value
