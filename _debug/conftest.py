@@ -34,4 +34,4 @@ def uninstall_from_builtins() -> Generator[None]:
     assert not hasattr(builtins, "dbg")
     yield
     with contextlib.suppress(AttributeError):
-        del builtins.dbg  # type:ignore[attr-defined]
+        del builtins.dbg  # type:ignore[attr-defined]  # ty: ignore[missing-attribute]

@@ -208,7 +208,7 @@ class RecursiveDataclass:
     recursive: Self
 
 
-recursive_dataclass = RecursiveDataclass(None)  # type: ignore[arg-type]
+recursive_dataclass = RecursiveDataclass(None)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 recursive_dataclass.recursive = recursive_dataclass
 
 
@@ -217,7 +217,7 @@ class RecursiveAttrsDataclass:
     recursive: Self
 
 
-recursive_attrs_dataclass = RecursiveAttrsDataclass(None)  # type: ignore[arg-type]
+recursive_attrs_dataclass = RecursiveAttrsDataclass(None)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 recursive_attrs_dataclass.recursive = recursive_attrs_dataclass
 
 recursive_ast = ast.Set([])
@@ -240,8 +240,8 @@ if hasattr(ast.Constant, "_field_types"):
 else:
     nested_ast_expression = ast.Expression(
         body=ast.List(
-            elts=[ast.Constant(1), ast.Name("x", ctx=None)],  # type: ignore[arg-type]
-            ctx=None,  # type: ignore[arg-type]
+            elts=[ast.Constant(1), ast.Name("x", ctx=None)],  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+            ctx=None,  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
         )
     )
 
@@ -1337,10 +1337,10 @@ recursive_named_tuple.attr.append(recursive_named_tuple)
         ),
         (array("q", []), None, "array('q')"),
         (array("l", [100]), None, "array('l', [100])"),
-        (array("u", "abracadabra"), None, "array('u', 'abracadabra')"),
-        (array("u", "abracadabra"), 25, "array('u', 'abracadabra')"),
+        (array("u", "abracadabra"), None, "array('u', 'abracadabra')"),  # ty: ignore[deprecated]
+        (array("u", "abracadabra"), 25, "array('u', 'abracadabra')"),  # ty: ignore[deprecated]
         (
-            array("u", "abracadabra"),
+            array("u", "abracadabra"),  # ty: ignore[deprecated]
             24,
             """
             array(
@@ -1350,7 +1350,7 @@ recursive_named_tuple.attr.append(recursive_named_tuple)
             """,
         ),
         (
-            array("u", "abracadabra"),
+            array("u", "abracadabra"),  # ty: ignore[deprecated]
             1,
             """
             array(
@@ -1903,8 +1903,8 @@ recursive_named_tuple.attr.append(recursive_named_tuple)
         (ast.Constant(None), None, "Constant(value=None)"),
         (ast.MatchSingleton(None), None, "MatchSingleton(value=None)"),
         (ast.MatchSingleton(False), None, "MatchSingleton(value=False)"),
-        (ast.MatchSingleton([]), None, "MatchSingleton(value=[])"),  # type: ignore[arg-type]
-        (ast.Constant([]), None, "Constant(value=[])"),  # type: ignore[arg-type]
+        (ast.MatchSingleton([]), None, "MatchSingleton(value=[])"),  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+        (ast.Constant([]), None, "Constant(value=[])"),  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
         (
             ast.Dict(keys=[None], values=[ast.Name("d")]),
             None,
@@ -2249,7 +2249,7 @@ def test_repr_format(obj: Any, width: int | None, expected: list | str) -> None:
         (np.array([1, 2, 3]), None, "array([1, 2, 3])"),
         (np.array(["a", "b", "c"]), None, "array(['a', 'b', 'c'])"),
         # array
-        (array("u", ["b", "u"]), None, "array('u', 'bu')"),
+        (array("u", ["b", "u"]), None, "array('u', 'bu')"),  # ty: ignore[deprecated]
         # AST
         (ast.Constant("a"), None, "Constant(value='a')"),
         # chain map

@@ -46,7 +46,7 @@ def dbg(*values: object) -> object:
                         style="config",
                         indent="config",
                         width="auto",
-                        file="upper",  # type: ignore[arg-type]
+                        file="upper",  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
                         conversion="repr",
                     )
     finally:

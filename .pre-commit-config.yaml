@@ -116,7 +116,7 @@ repos:
         exclude: debug/
         args: [--disallowed-module, _debug]
       - id: ty-check
-        args: [--error-on-warning]
+        args: [--error-on-warning, --exclude, test_samples/]
       - id: todo-check
         exclude: (?x)^(
           \.pre-commit-config\.yaml|
