@@ -6,6 +6,7 @@ repos:
       - .github/workflows/lint.yaml
       - .github/workflows/release.yaml: .github/python-release.yaml
       - .github/workflows/test.yaml: .github/python-test.yaml
+      - .github/workflows/mypy.yaml: .github/mypy.yaml
 
       - README.md: template-README.md
       - LICENSE
@@ -17,9 +18,7 @@ repos:
       - .semgrep-rules/python.yaml
       - .semgrep-rules/pre-commit.yaml
 
-      - mypy.ini
       - pyproject.toml
+      - mypy.ini
       - pytest.ini
-      - requirements-dev.txt
-      - requirements.txt
       - ruff.toml
