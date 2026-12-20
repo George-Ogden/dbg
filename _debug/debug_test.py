@@ -2,6 +2,7 @@ import builtins
 from collections.abc import Iterator
 import importlib
 import os
+import subprocess
 import sys
 import tempfile
 import textwrap
@@ -76,7 +77,7 @@ def set_wide_indent() -> None:
             """,
         ),
         ("singleton", "False", "[singleton.py:4:7] v = False"),
-        ("no_arguments", "()", "[no_arguments.py:3:7]"),
+        ("no_arguments", "None", "[no_arguments.py:3:7]"),
         (
             "multiline_arguments",
             "('bye', 0.25, -5)",
@@ -157,7 +158,7 @@ def set_wide_indent() -> None:
         (
             "spill_edge_cases",
             """
-            ()
+            None
             (1, 2, 3, 4)
             (4, 3, 2, 1)
             (1, 2, 3, 3, 2, 1)
@@ -277,6 +278,24 @@ def set_wide_indent() -> None:
             """,
             "",
         ),
+        (
+            "kwargs",
+            """
+            3
+            (5, 6)
+            """,
+            """
+            [kwargs.py:3:5] 3 = 3
+            [kwargs.py:3:5] four = 4
+            [kwargs.py:4:6] 5 = 5
+            [kwargs.py:4:6] 6 = 6
+            [kwargs.py:4:6] seven = 7
+            [kwargs.py:4:6] eight = 8
+            [kwargs.py:9:5] nine = 9
+            [kwargs.py:13:5] one with spaces = 1
+            [kwargs.py:13:5] = = 'equals'
+            """,
+        ),
     ],
 )
 def test_samples(
@@ -343,7 +362,25 @@ def test_write_to_tempfile(
             [<string>:6:7] <unknown> = 8.5
             """,
         ),
-        ("no_arguments", "()", "[<string>:3:7]"),
+        ("no_arguments", "None", "[<string>:3:7]"),
+        (
+            "kwargs",
+            """
+            3
+            (5, 6)
+            """,
+            """
+            [<string>:3:5] <unknown> = 3
+            [<string>:3:5] four = 4
+            [<string>:4:6] <unknown> = 5
+            [<string>:4:6] <unknown> = 6
+            [<string>:4:6] seven = 7
+            [<string>:4:6] eight = 8
+            [<string>:9:5] nine = 9
+            [<string>:13:5] one with spaces = 1
+            [<string>:13:5] = = 'equals'
+            """,
+        ),
     ],
 )
 def test_run_from_exec(
@@ -372,11 +409,29 @@ def test_run_from_exec(
             "multiple_arguments",
             "('hello', 8.5)",
             """
-                [<unknown>] <unknown> = 'hello'
-                [<unknown>] <unknown> = 8.5
-                """,
+            [<unknown>] <unknown> = 'hello'
+            [<unknown>] <unknown> = 8.5
+            """,
         ),
-        ("no_arguments", "()", "[<unknown>]"),
+        ("no_arguments", "None", "[<unknown>]"),
+        (
+            "kwargs",
+            """
+            3
+            (5, 6)
+            """,
+            """
+            [<unknown>] <unknown> = 3
+            [<unknown>] four = 4
+            [<unknown>] <unknown> = 5
+            [<unknown>] <unknown> = 6
+            [<unknown>] seven = 7
+            [<unknown>] eight = 8
+            [<unknown>] nine = 9
+            [<unknown>] one with spaces = 1
+            [<unknown>] = = 'equals'
+            """,
+        ),
     ],
 )
 def test_with_no_frames(
@@ -394,6 +449,37 @@ def test_with_no_frames(
     assert strip_ansi(err.strip()) == expected_err
 
 
+@pt.mark.parametrize(
+    "name,expected_out,expected_err",
+    [
+        ("variable", "17", ""),
+        ("multiple_arguments", "('hello', 8.5)", ""),
+        ("no_arguments", "None", ""),
+        (
+            "kwargs",
+            """
+            3
+            (5, 6)
+            """,
+            "",
+        ),
+    ],
+)
+def test_optimized_python(name: str, expected_out: str, expected_err: str) -> None:
+    file = f"{SAMPLE_DIR}/{name}.py"
+    result = subprocess.run(
+        [sys.executable, "-IO", file], capture_output=True, text=True, check=True
+    )
+
+    expected_out = textwrap.dedent(expected_out).strip()
+    expected_err = textwrap.dedent(expected_err).strip()
+
+    out, err = result.stdout, result.stderr
+    assert out.strip() == expected_out
+    assert strip_ansi(err.strip()) == expected_err
+
+
+@pt.mark.typed
 def test_install_uninstall(subtests: Subtests) -> None:
     assert not hasattr(builtins, "dbg")
     with subtests.test("install"):
