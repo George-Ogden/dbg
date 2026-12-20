@@ -212,3 +212,7 @@ poetry.toml
 
 # LSP config files
 pyrightconfig.json
+
+### Snapshots ###
+# Must be last to override other rules.
+!**/snapshots/*

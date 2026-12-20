@@ -43,6 +43,7 @@ ignore = [
   "redundant-numeric-union",
   "unnecessary-assign",
   "unnecessary-collection-call",
+  "unspecified-encoding",
   "useless-import-alias",
 ]
 
@@ -51,6 +52,9 @@ unfixable = [
   "map-without-explicit-strict",
   "zip-without-explicit-strict",
 ]
+
+extend-safe-fixes = ["unconventional-import-alias"]
+
 preview = true
 
 [lint.isort]
@@ -67,3 +71,9 @@ pandas = "pd"
 "plotly.express" = "px"
 "plotly.graph_objects" = "go"
 polars = "pl"
+pytest = "pt"
+torch = "th"
+"torch.nn.functional" = "F"
+# These don't have any effect, but will hopefully provide import hinting in the future.
+"torch.nn" = "nn"
+"torch.optim" = "optim"
