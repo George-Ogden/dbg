@@ -60,12 +60,16 @@ assert not z
 dbg([1] * 2)  # [main.py:20:1] [1] * 2 = [1, 1]
 
 # Debug current line/col number
-dbg()  # [main.py:20:1]
+dbg()  # [main.py:23:1]
 
 # Multiple arguments
 minus_two = -2
-result = dbg("Foo", minus_two)  # [main.py:24:10] 'Foo' = 'Foo' // [main.py:24:10] minus_two = -2
+result = dbg("Foo", minus_two)  # [main.py:27:10] 'Foo' = 'Foo' // [main.py:27:10] minus_two = -2
 assert result == ("Foo", -2)
+
+# Keyword arguments
+dbg(x=1, y=2)  # [main.py:31:1] x = 1 // # [main.py:31:1] y = 2
+dbg(z=3)  # [main.py:32:1] z = 3
 ```
 
 For more examples, see `test_samples/`.
@@ -94,12 +98,13 @@ You need a Python interpreter that allows this (which you probably have by defau
 If some information is unavailable, a placeholder will be shown, such as `<unknown>`.
 
 `dbg` will not display any output if `__debug__` is `False` (this happens when you run Python with the `-O` flag).
+The return values will be the same.
 
 ## Pytest Tips
 
 `dbg` automatically detects your terminal width when running so that it can display objects better.
 This fails if you use `pytest` with the default settings.
-Instead, you can set the `--capture=sys` flag, which avoids the issue and reenables color support.
+Instead, you can set the `--capture=sys` flag, which avoids the issue and re-enables color support.
 If you don't want to do this every time, set the following options in your `pytest.ini`:
 
 ```ini
@@ -141,7 +146,7 @@ CONFIG.indent = 8
 
 ### Persistent Config
 
-You can also change the settings by placing a `debug/dbg.conf` in your user config folder or a `dbg.conf` file in your local directory (higher precedence).
+You can also change the settings by placing a `debug/dbg.conf` in your user config folder (`~/.config/debug/dbg.conf` on Linux) or a `dbg.conf` file in your local directory (higher precedence).
 
 ```ini
 [dbg]
@@ -154,7 +159,7 @@ That means that your favorite theme is always loaded or you can disable color if
 
 ### Auto Install
 
-You can install `dbg` into the builtins namespace using the `install` function.
+You can install `dbg` into the `builtins` namespace using the `install` function.
 
 ```python
 from debug import install, uninstall
