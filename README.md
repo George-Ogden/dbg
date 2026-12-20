@@ -66,6 +66,10 @@ dbg()  # [main.py:23:1]
 minus_two = -2
 result = dbg("Foo", minus_two)  # [main.py:27:10] 'Foo' = 'Foo' // [main.py:27:10] minus_two = -2
 assert result == ("Foo", -2)
+
+# Keyword arguments
+dbg(x=1, y=2)  # [main.py:31:1] x = 1 // # [main.py:31:1] y = 2
+dbg(z=3)  # [main.py:32:1] z = 3
 ```
 
 For more examples, see `test_samples/`.
