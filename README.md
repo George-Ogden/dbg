@@ -60,11 +60,11 @@ assert not z
 dbg([1] * 2)  # [main.py:20:1] [1] * 2 = [1, 1]
 
 # Debug current line/col number
-dbg()  # [main.py:20:1]
+dbg()  # [main.py:23:1]
 
 # Multiple arguments
 minus_two = -2
-result = dbg("Foo", minus_two)  # [main.py:24:10] 'Foo' = 'Foo' // [main.py:24:10] minus_two = -2
+result = dbg("Foo", minus_two)  # [main.py:27:10] 'Foo' = 'Foo' // [main.py:27:10] minus_two = -2
 assert result == ("Foo", -2)
 ```
 
