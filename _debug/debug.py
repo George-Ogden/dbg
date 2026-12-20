@@ -1,4 +1,3 @@
-import contextlib
 import inspect
 import sys
 from typing import TYPE_CHECKING, TypeVar, TypeVarTuple, overload
@@ -80,9 +79,4 @@ def _optimized_dbg(*args: object, **kwargs: object) -> object:
 
 
 if not __debug__ and not TYPE_CHECKING:
-
-    def dbg(*values: object) -> object:
-        with contextlib.suppress(ValueError):
-            [value] = values
-            return value
-        return values
+    dbg = _optimized_dbg
