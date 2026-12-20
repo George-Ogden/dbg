@@ -10,4 +10,5 @@ y = dbg(nine=9)
 assert y is None
 
 weird_kwargs = {"one with spaces": 1, "=": "equals"}
-dbg(**weird_kwargs)
+z = dbg(**weird_kwargs)
+assert z is None

@@ -66,13 +66,17 @@ def dbg(*values: object, **keyword_values: object) -> object:
                     )
     finally:
         del frame
-    match values:
+    return _optimized_dbg(*values, **keyword_values)
+
+
+def _optimized_dbg(*args: object, **kwargs: object) -> object:
+    match args:
         case []:
             return None
         case [value]:
             return value
         case _:
-            return values
+            return args
 
 
 if not __debug__ and not TYPE_CHECKING:
