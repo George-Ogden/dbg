@@ -26,9 +26,12 @@ def dbg(*values: *Ts, **keyword_values: object) -> tuple[*Ts]: ...
 
 
 def dbg(*values: object, **keyword_values: object) -> object:
-    """Write an appropriate debugging message to the stderr for each expression.
-    The value is returned (one argument)
-    or values are returned as a tuple (zero or multiple arguments).
+    """
+    Write an appropriate debugging message to the stderr for each expression.
+    The value is returned (one positional argument)
+    or values are returned as a tuple (zero or multiple positional arguments).
+    Keyword arguments are printed with the name as the expression.
+    They are not returned.
     """
     num_args = len(values)
     frame = inspect.currentframe()
