@@ -7,7 +7,7 @@ print(x)
 print(xs)
 
 y = dbg(nine=9)
-assert not y
+assert y is None
 
 weird_kwargs = {"one with spaces": 1, "=": "equals"}
 dbg(**weird_kwargs)

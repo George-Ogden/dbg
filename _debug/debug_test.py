@@ -76,7 +76,7 @@ def set_wide_indent() -> None:
             """,
         ),
         ("singleton", "False", "[singleton.py:4:7] v = False"),
-        ("no_arguments", "()", "[no_arguments.py:3:7]"),
+        ("no_arguments", "None", "[no_arguments.py:3:7]"),
         (
             "multiline_arguments",
             "('bye', 0.25, -5)",
@@ -157,7 +157,7 @@ def set_wide_indent() -> None:
         (
             "spill_edge_cases",
             """
-            ()
+            None
             (1, 2, 3, 4)
             (4, 3, 2, 1)
             (1, 2, 3, 3, 2, 1)
@@ -361,7 +361,7 @@ def test_write_to_tempfile(
             [<string>:6:7] <unknown> = 8.5
             """,
         ),
-        ("no_arguments", "()", "[<string>:3:7]"),
+        ("no_arguments", "None", "[<string>:3:7]"),
     ],
 )
 def test_run_from_exec(
@@ -394,7 +394,7 @@ def test_run_from_exec(
                 [<unknown>] <unknown> = 8.5
                 """,
         ),
-        ("no_arguments", "()", "[<unknown>]"),
+        ("no_arguments", "None", "[<unknown>]"),
     ],
 )
 def test_with_no_frames(

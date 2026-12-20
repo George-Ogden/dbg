@@ -14,6 +14,10 @@ Ts = TypeVarTuple("Ts")
 
 
 @overload
+def dbg(**keyword_values: object) -> None: ...
+
+
+@overload
 def dbg(value: T, /, **keyword_values: object) -> T: ...
 
 
@@ -63,6 +67,8 @@ def dbg(*values: object, **keyword_values: object) -> object:
     finally:
         del frame
     match values:
+        case []:
+            return None
         case [value]:
             return value
         case _:
