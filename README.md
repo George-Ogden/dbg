@@ -146,7 +146,7 @@ CONFIG.indent = 8
 
 ### Persistent Config
 
-You can also change the settings by placing a `debug/dbg.conf` in your user config folder or a `dbg.conf` file in your local directory (higher precedence).
+You can also change the settings by placing a `debug/dbg.conf` in your user config folder (`~/.config/debug/dbg.conf` on Linux) or a `dbg.conf` file in your local directory (higher precedence).
 
 ```ini
 [dbg]
@@ -159,7 +159,7 @@ That means that your favorite theme is always loaded or you can disable color if
 
 ### Auto Install
 
-You can install `dbg` into the builtins namespace using the `install` function.
+You can install `dbg` into the `builtins` namespace using the `install` function.
 
 ```python
 from debug import install, uninstall
