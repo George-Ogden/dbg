@@ -14,14 +14,14 @@ Ts = TypeVarTuple("Ts")
 
 
 @overload
-def dbg(value: T, /) -> T: ...
+def dbg(value: T, /, **ignored: object) -> T: ...
 
 
 @overload
-def dbg(*values: *Ts) -> tuple[*Ts]: ...
+def dbg(*values: *Ts, **ignored: object) -> tuple[*Ts]: ...
 
 
-def dbg(*values: object) -> object:
+def dbg(*values: object, **ignored: object) -> object:
     """Write an appropriate debugging message to the stderr for each expression.
     The value is returned (one argument)
     or values are returned as a tuple (zero or multiple arguments).

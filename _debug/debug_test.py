@@ -277,6 +277,18 @@ def set_wide_indent() -> None:
             """,
             "",
         ),
+        (
+            "kwargs",
+            """
+            3
+            (5, 6)
+            """,
+            """
+            [kwargs.py:3:5] 3 = 3
+            [kwargs.py:4:6] 5 = 5
+            [kwargs.py:4:6] 6 = 6
+            """,
+        ),
     ],
 )
 def test_samples(

@@ -98,7 +98,9 @@ def get_source_segments(source: str) -> Iterable[str] | None:
     if not isinstance(tree, cst.Call):
         return None
     args = [
-        module.code_for_node(arg.with_changes(comma=cst.MaybeSentinel.DEFAULT)) for arg in tree.args
+        module.code_for_node(arg.with_changes(comma=cst.MaybeSentinel.DEFAULT))
+        for arg in tree.args
+        if arg.keyword is None
     ]
     return args
 
