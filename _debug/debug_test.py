@@ -9,7 +9,7 @@ from typing import cast
 from unittest import mock
 
 from _pytest.capture import CaptureFixture
-import pytest
+import pytest as pt
 from pytest import Subtests
 
 from .builtins import install, uninstall
@@ -17,7 +17,7 @@ from .conftest import SAMPLE_DIR
 from .format import strip_ansi
 
 
-@pytest.fixture(autouse=True, scope="module")
+@pt.fixture(autouse=True, scope="module")
 def reload_modules() -> None:
     if "debug" in sys.modules:
         importlib.reload(sys.modules["_debug.config"])
@@ -26,14 +26,14 @@ def reload_modules() -> None:
         importlib.reload(sys.modules["debug"])
 
 
-@pytest.fixture(autouse=True)
+@pt.fixture(autouse=True)
 def set_wide_indent() -> None:
     from .config import CONFIG
 
     CONFIG.indent = 4
 
 
-@pytest.mark.parametrize(
+@pt.mark.parametrize(
     "name,expected_out,expected_err",
     [
         ("number", "12", "[number.py:3:7] 12 = 12"),
@@ -86,7 +86,7 @@ def set_wide_indent() -> None:
             [multiline_arguments.py:7:7] z + 4 = -5
             """,
         ),
-        pytest.param(
+        pt.param(
             "string_literal",
             """
             foo
@@ -102,7 +102,7 @@ def set_wide_indent() -> None:
             [string_literal.py:6:7] f"{f'{None}'}" = 'None'
             [string_literal.py:8:5] "a" "b" = 'ab'
             """,
-            marks=[pytest.mark.skip] if sys.version_info < (3, 12) else [],
+            marks=[pt.mark.skip] if sys.version_info < (3, 12) else [],
         ),
         ("brackets", "()", "[brackets.py:3:7] ((())) = ()"),
         (
@@ -247,17 +247,17 @@ def set_wide_indent() -> None:
         ),
         ("pprint_sort", "{1: 3, 2: 2, 3: 1}", ""),
         ("comment", "3", "[comment.py:3:7] 1 + 2 = 3"),
-        pytest.param(
+        pt.param(
             "t_string",
             "",
             """[t_string.py:3:1] t"{3.14}" = Template(strings=('', ''), interpolations=(Interpolation(3.14, '3.14', None, ''),))""",
-            marks=[pytest.mark.skip] if sys.version_info < (3, 14) else [],
+            marks=[pt.mark.skip] if sys.version_info < (3, 14) else [],
         ),
-        pytest.param(
+        pt.param(
             "splat_generator",
             "",
             """[splat_generator.py:3:1] [*sublist for sublist in [[1], [2, 3], []]] = [1, 2, 3]""",
-            marks=[pytest.mark.skip] if sys.version_info < (3, 15) else [],
+            marks=[pt.mark.skip] if sys.version_info < (3, 15) else [],
         ),
         (
             "chdir",
@@ -307,17 +307,19 @@ def test_samples(
         assert err in expected_err
 
 
-@pytest.fixture
+@pt.fixture
 def patch_tempfile() -> Iterator[str]:
     fd, filename = tempfile.mkstemp()
     try:
-        with mock.patch("tempfile.mkstemp", mock.Mock(return_value=(fd, filename))):  # type: ignore [call-overload]
+        with mock.patch(
+            "tempfile.mkstemp", mock.Mock(return_value=(fd, filename))
+        ):  # mypy: ignore [call-overload]
             yield filename
     finally:
         os.remove(filename)
 
 
-@pytest.mark.parametrize("name, expected", [("many_files", "'tempfile'")])
+@pt.mark.parametrize("name, expected", [("many_files", "'tempfile'")])
 def test_write_to_tempfile(
     name: str, expected: str, patch_tempfile: str, test_sample_dir: None
 ) -> None:
@@ -329,7 +331,7 @@ def test_write_to_tempfile(
         assert f.read().strip() == expected
 
 
-@pytest.mark.parametrize(
+@pt.mark.parametrize(
     "name,expected_out,expected_err",
     [
         ("variable", "17", "[<string>:5:7] <unknown> = 17"),
@@ -362,7 +364,7 @@ def test_run_from_exec(
     assert strip_ansi(err.strip()) == expected_err
 
 
-@pytest.mark.parametrize(
+@pt.mark.parametrize(
     "name,expected_out,expected_err",
     [
         ("variable", "17", "[<unknown>] <unknown> = 17"),

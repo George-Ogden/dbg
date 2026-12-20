@@ -8,7 +8,7 @@ from typing import Any
 from unittest import mock
 
 from _pytest.capture import CaptureFixture
-import pytest
+import pytest as pt
 
 from . import CONFIG
 from .config import DbgConfig
@@ -55,7 +55,7 @@ def test_highlighting_avoided_with_ansi(capsys: CaptureFixture, test_sample_dir:
     assert err.strip().split(" = ")[1] == expected_err.split(" = ")[1]
 
 
-@pytest.mark.parametrize(
+@pt.mark.parametrize(
     "name, settings",
     [
         ("disabled", dict(color=False)),
@@ -78,7 +78,7 @@ def test_highlighting_avoided_with_ansi(capsys: CaptureFixture, test_sample_dir:
         ("spaced_sort_collections", dict()),
     ],
 )
-@pytest.mark.filterwarnings("ignore")
+@pt.mark.filterwarnings("ignore")
 def test_load_config(name: str, settings: dict[str, Any]) -> None:
     config = DbgConfig()
     filename = os.path.join(TEST_DATA_DIR, name + ".conf")
@@ -90,7 +90,7 @@ def test_load_config(name: str, settings: dict[str, Any]) -> None:
     assert config == expected_config
 
 
-@pytest.mark.parametrize(
+@pt.mark.parametrize(
     "name, warning_message",
     [
         (
@@ -143,7 +143,7 @@ def test_load_config_displays_warning(name: str, warning_message: str) -> None:
 
     filename_msg = f"'{os.path.abspath(filename)}'"
     warning_regex = re.escape(warning_message.replace("$", filename_msg))
-    with pytest.warns(match=warning_regex):
+    with pt.warns(match=warning_regex):
         config.use_config(filename)
 
 
@@ -151,7 +151,7 @@ def test_invalid_style_warns() -> None:
     config = DbgConfig()
     config.style = "monokai"
 
-    with pytest.warns(match=r"Unknown style 'invalid'\. Please, choose one of .*\."):
+    with pt.warns(match=r"Unknown style 'invalid'\. Please, choose one of .*\."):
         config.style = "invalid"
 
     assert config.style == "monokai"

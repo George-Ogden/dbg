@@ -1,19 +1,19 @@
 import textwrap
 
 from pygments.formatters import Terminal256Formatter
-import pytest
+import pytest as pt
 
 from .code import format_code, get_formatter, validate_style
 
 
-@pytest.mark.parametrize("style", ["github-dark", "default"])
+@pt.mark.parametrize("style", ["github-dark", "default"])
 def test_config_formatter_valid_style_and_background(style: str) -> None:
     formatter = get_formatter(style)
     assert isinstance(formatter, Terminal256Formatter)
     assert formatter.style.name == style
 
 
-@pytest.mark.parametrize(
+@pt.mark.parametrize(
     "style, error",
     [
         ("github-dark", None),
@@ -26,11 +26,11 @@ def test_validate_style(style: str, error: str | None) -> None:
     if error is None:
         validate_style(style)
     else:
-        with pytest.raises(ValueError, match=error):
+        with pt.raises(ValueError, match=error):
             validate_style(style)
 
 
-@pytest.mark.parametrize(
+@pt.mark.parametrize(
     "code, expected",
     [
         # empty list
