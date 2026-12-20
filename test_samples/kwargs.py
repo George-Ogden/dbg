@@ -5,3 +5,9 @@ xs = dbg(5, 6, seven=7, eight=8)
 
 print(x)
 print(xs)
+
+y = dbg(nine=9)
+assert not y
+
+weird_kwargs = {"one with spaces": 1, "=": "equals"}
+dbg(**weird_kwargs)

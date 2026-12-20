@@ -285,8 +285,14 @@ def set_wide_indent() -> None:
             """,
             """
             [kwargs.py:3:5] 3 = 3
+            [kwargs.py:3:5] four = 4
             [kwargs.py:4:6] 5 = 5
             [kwargs.py:4:6] 6 = 6
+            [kwargs.py:4:6] seven = 7
+            [kwargs.py:4:6] eight = 8
+            [kwargs.py:9:5] nine = 9
+            [kwargs.py:13:1] one with spaces = 1
+            [kwargs.py:13:1] = = 'equals'
             """,
         ),
     ],
