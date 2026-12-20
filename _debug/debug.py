@@ -1,4 +1,5 @@
 import inspect
+import itertools
 import sys
 from typing import TYPE_CHECKING, TypeVar, TypeVarTuple, overload
 
@@ -41,19 +42,15 @@ def dbg(*values: object, **keyword_values: object) -> object:
                 print(position, file=sys.stderr)
             else:
                 codes = display_codes(frame, num_codes=num_args, style=style)
-                for (code, symbol), value in zip(codes, values, strict=True):
+                for (code, symbol), value in itertools.chain(
+                    zip(codes, values, strict=True),
+                    zip(
+                        zip(keyword_values.keys(), itertools.repeat("="), strict=False),
+                        keyword_values.values(),
+                        strict=True,
+                    ),
+                ):
                     prefix = f"{position} {code} {symbol} "
-                    pprint(
-                        value,
-                        prefix=prefix,
-                        style="config",
-                        indent="config",
-                        width="auto",
-                        file="upper",  # mypy: ignore[arg-type]  # ty: ignore[invalid-argument-type]
-                        conversion="repr",
-                    )
-                for name, value in keyword_values.items():
-                    prefix = f"{position} {name} = "
                     pprint(
                         value,
                         prefix=prefix,
