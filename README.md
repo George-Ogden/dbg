@@ -98,12 +98,13 @@ You need a Python interpreter that allows this (which you probably have by defau
 If some information is unavailable, a placeholder will be shown, such as `<unknown>`.
 
 `dbg` will not display any output if `__debug__` is `False` (this happens when you run Python with the `-O` flag).
+The return values will be the same.
 
 ## Pytest Tips
 
 `dbg` automatically detects your terminal width when running so that it can display objects better.
 This fails if you use `pytest` with the default settings.
-Instead, you can set the `--capture=sys` flag, which avoids the issue and reenables color support.
+Instead, you can set the `--capture=sys` flag, which avoids the issue and re-enables color support.
 If you don't want to do this every time, set the following options in your `pytest.ini`:
 
 ```ini
