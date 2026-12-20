@@ -33,7 +33,7 @@ repos:
         args: [--assume-in-merge]
 
   - repo: https://github.com/semgrep/pre-commit/
-    rev: v1.189.0
+    rev: v1.190.0
     hooks:
       - id: semgrep
         require_serial: true
@@ -70,7 +70,7 @@ repos:
         args: [--severity=warning]
 
   - repo: https://github.com/astral-sh/ruff-pre-commit/
-    rev: v0.17.7
+    rev: v0.17.8
     hooks:
       - id: ruff-check
         args: [--fix]
@@ -80,13 +80,13 @@ repos:
         args: [--config, format.skip-magic-trailing-comma = true]
 
   - repo: https://github.com/rbubley/mirrors-prettier/
-    rev: v3.10.2
+    rev: v3.10.3
     hooks:
       - id: prettier
         exclude: \.snap$
 
   - repo: https://github.com/tombi-toml/tombi-pre-commit/
-    rev: v1.12.0
+    rev: v1.12.1
     hooks:
       - id: tombi-format
         alias: tombi

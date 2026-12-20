@@ -25,7 +25,7 @@ import bidict
 from colorama import Fore
 from frozendict import frozendict
 import numpy as np
-import pytest
+import pytest as pt
 
 from . import defaults as defaults
 from . import pformat
@@ -208,7 +208,7 @@ class RecursiveDataclass:
     recursive: Self
 
 
-recursive_dataclass = RecursiveDataclass(None)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+recursive_dataclass = RecursiveDataclass(None)  # mypy: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 recursive_dataclass.recursive = recursive_dataclass
 
 
@@ -217,7 +217,7 @@ class RecursiveAttrsDataclass:
     recursive: Self
 
 
-recursive_attrs_dataclass = RecursiveAttrsDataclass(None)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+recursive_attrs_dataclass = RecursiveAttrsDataclass(None)  # mypy: ignore[arg-type]  # ty: ignore[invalid-argument-type]
 recursive_attrs_dataclass.recursive = recursive_attrs_dataclass
 
 recursive_ast = ast.Set([])
@@ -240,8 +240,8 @@ if hasattr(ast.Constant, "_field_types"):
 else:
     nested_ast_expression = ast.Expression(
         body=ast.List(
-            elts=[ast.Constant(1), ast.Name("x", ctx=None)],  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
-            ctx=None,  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+            elts=[ast.Constant(1), ast.Name("x", ctx=None)],  # mypy: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+            ctx=None,  # mypy: ignore[arg-type]  # ty: ignore[invalid-argument-type]
         )
     )
 
@@ -264,7 +264,7 @@ recursive_named_tuple = RecursiveNamedTuple([])
 recursive_named_tuple.attr.append(recursive_named_tuple)
 
 
-@pytest.mark.parametrize(
+@pt.mark.parametrize(
     "obj, width, expected",
     [
         (10, None, "10"),
@@ -1903,8 +1903,8 @@ recursive_named_tuple.attr.append(recursive_named_tuple)
         (ast.Constant(None), None, "Constant(value=None)"),
         (ast.MatchSingleton(None), None, "MatchSingleton(value=None)"),
         (ast.MatchSingleton(False), None, "MatchSingleton(value=False)"),
-        (ast.MatchSingleton([]), None, "MatchSingleton(value=[])"),  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
-        (ast.Constant([]), None, "Constant(value=[])"),  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+        (ast.MatchSingleton([]), None, "MatchSingleton(value=[])"),  # mypy: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+        (ast.Constant([]), None, "Constant(value=[])"),  # mypy: ignore[arg-type]  # ty: ignore[invalid-argument-type]
         (
             ast.Dict(keys=[None], values=[ast.Name("d")]),
             None,
@@ -2162,10 +2162,18 @@ recursive_named_tuple.attr.append(recursive_named_tuple)
             })
             """,
         ),
-        (namedtuple("Point", ["x", "y"])(0, 1), None, "Point(x=0, y=1)"),  # type: ignore [call-arg,arg-type]
-        (namedtuple("Point", ["x", "y"])(0, 1), 15, "Point(x=0, y=1)"),  # type: ignore [call-arg,arg-type]
         (
-            namedtuple("Point", ["x", "y"])(0, 1),  # type: ignore [call-arg,arg-type]
+            namedtuple("Point", ["x", "y"])(0, 1),  # mypy: ignore [call-arg,arg-type]
+            None,
+            "Point(x=0, y=1)",
+        ),
+        (
+            namedtuple("Point", ["x", "y"])(0, 1),  # mypy: ignore [call-arg,arg-type]
+            15,
+            "Point(x=0, y=1)",
+        ),
+        (
+            namedtuple("Point", ["x", "y"])(0, 1),  # mypy: ignore [call-arg,arg-type]
             14,
             """
             Point(
@@ -2235,7 +2243,7 @@ def test_repr_format(obj: Any, width: int | None, expected: list | str) -> None:
         assert string in expected
 
 
-@pytest.mark.parametrize(
+@pt.mark.parametrize(
     "obj, width, expected",
     [
         # string literal
@@ -2303,7 +2311,7 @@ def test_str_format(obj: Any, width: int | None, expected: list | str) -> None:
         assert string in expected
 
 
-@pytest.mark.parametrize(
+@pt.mark.parametrize(
     "obj, expected",
     [
         # strings
@@ -2322,7 +2330,7 @@ def test_auto_format(obj: Any, expected: str) -> None:
     assert string == expected
 
 
-@pytest.mark.parametrize(
+@pt.mark.parametrize(
     "obj, width, expected",
     [
         ({}, None, "{}"),
@@ -2405,7 +2413,7 @@ def test_sorted_format(obj: Any, width: int | None, expected: list | str) -> Non
         assert string in expected
 
 
-@pytest.mark.parametrize(
+@pt.mark.parametrize(
     "obj, module, width, expected",
     [
         (recursive_dict, "frozendict", 48, "{<class 'dict'>: {...}, <class 'list'>: [[...]]}"),
@@ -2455,7 +2463,7 @@ def test_format_without_module(obj: Any, module: str, width: int | None, expecte
     assert string == expected
 
 
-@pytest.mark.parametrize(
+@pt.mark.parametrize(
     "obj, initial_width, width, expected",
     [
         (True, 2, None, "*_True"),
@@ -2587,7 +2595,7 @@ def test_format_offset(
         assert string in expected
 
 
-@pytest.mark.parametrize(
+@pt.mark.parametrize(
     "prefix, obj, width, expected",
     [
         ("======", "hello", 6, "======\n'hello'"),
@@ -2602,13 +2610,11 @@ def test_format_with_prefix(prefix: str, obj: Any, width: int, expected: str) ->
 
 
 def test_format_with_invalid_style() -> None:
-    with pytest.raises(
-        ValueError, match=r"Unknown style 'unknown'\. Please, choose one of \[.*\]\."
-    ):
+    with pt.raises(ValueError, match=r"Unknown style 'unknown'\. Please, choose one of \[.*\]\."):
         pformat((), style="unknown")
 
 
-def test_pprint_default_file_is_stdout(capsys: pytest.CaptureFixture) -> None:
+def test_pprint_default_file_is_stdout(capsys: pt.CaptureFixture) -> None:
     pprint("test", color=False, style=None)
     out, err = capsys.readouterr()
     assert out == "test\n"
@@ -2635,7 +2641,7 @@ def test_pprint_write_to_custom_file() -> None:
     assert saved_kwargs["width"] == defaults.DEFAULT_WIDTH
 
 
-@pytest.mark.parametrize(
+@pt.mark.parametrize(
     "kwargs, warning",
     [
         ({}, None),
@@ -2659,16 +2665,16 @@ def test_pprint_write_to_custom_file() -> None:
         (dict(color=True, style="config"), None),
     ],
 )
-@pytest.mark.filterwarnings("error")
+@pt.mark.filterwarnings("error")
 def test_pprint_argument_validation(kwargs: dict[str, Any], warning: str | None) -> None:
     if warning is None:
         pprint((), **kwargs)
     else:
-        with pytest.warns(match=warning):
+        with pt.warns(match=warning):
             pprint((), **kwargs)
 
 
-@pytest.mark.parametrize(
+@pt.mark.parametrize(
     "kwargs, color",
     [
         (dict(color=True, style=None), False),
@@ -2676,7 +2682,7 @@ def test_pprint_argument_validation(kwargs: dict[str, Any], warning: str | None)
         (dict(color=True, style="monokai"), True),
     ],
 )
-@pytest.mark.filterwarnings("ignore")
+@pt.mark.filterwarnings("ignore")
 def test_pprint_color_calculation(kwargs: dict[str, Any], color: bool) -> None:
     with io.StringIO() as file:
         pprint(100, **kwargs, file=file)

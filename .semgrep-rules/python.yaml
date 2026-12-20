@@ -58,3 +58,11 @@ rules:
     fix-regex:
       regex: \.\.\.
       replacement: raise NotImplementedError()
+
+  - id: mypy-ignore
+    languages:
+      - generic
+    severity: ERROR
+    message: "Use `mypy: ignore` over `type: ignore` comments."
+    pattern: |
+      # type: ignore

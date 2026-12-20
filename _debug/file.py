@@ -52,7 +52,7 @@ class FileWrapper:
     def terminal_width(self) -> int:
         width = defaults.DEFAULT_WIDTH
         try:
-            width, _ = os.get_terminal_size(self._file.fileno())  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
+            width, _ = os.get_terminal_size(self._file.fileno())  # mypy: ignore[attr-defined]  # ty: ignore[missing-attribute]
         except (OSError, AttributeError):
             if self._pytest_enabled():
                 fallback_file = self._fallback_file(self._file)
